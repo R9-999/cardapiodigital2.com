@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Colonial | Cardápio Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Crimson Text', serif; }
+        .handwritten { font-family: 'Amatic SC', cursive; }
+        .paper-texture { background-color: #f5f1e8; background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%239C92AC' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+        .wood-border { border: 12px solid #5d4037; border-image: repeating-linear-gradient(45deg, #5d4037 0, #5d4037 10px, #4e342e 10px, #4e342e 20px) 12; }
+        .coffee-stain { position: relative; }
+        .coffee-stain::after { content: ''; position: absolute; width: 100px; height: 100px; background: radial-gradient(circle, rgba(111,78,55,0.1) 0%, transparent 70%); border-radius: 50%; top: -20px; right: -20px; pointer-events: none; }
+        .polaroid { background: white; padding: 12px 12px 40px 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transform: rotate(-2deg); transition: transform 0.3s ease; }
+        .polaroid:hover { transform: rotate(0deg) scale(1.02); }
+        .tape { position: absolute; top: -15px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 80px; height: 25px; background: rgba(255,255,255,0.6); box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+        .chalkboard { background: #2c3e50; background-image: repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(255,255,255,0.05) 50px); }
+        .swing-tag { transform-origin: top center; animation: swing 3s ease-in-out infinite; }
+        @keyframes swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    </style>
+</head>
+<body class="paper-texture text-stone-800">
+
+    <!-- Header -->
+    <header class="bg-amber-900 text-amber-50 py-8 shadow-xl relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E')]"></div>
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+            <div class="handwritten text-6xl md:text-8xl mb-2 text-amber-200">Café Colonial</div>
+            <p class="text-xl italic text-amber-100/80">"Onde o tempo para para saborear momentos"</p>
+            <div class="mt-6 inline-block bg-amber-800 px-6 py-2 rounded-full text-sm border-2 border-amber-700">
+                🕐 Aberto das 8h às 20h • 📍 Rua das Flores, 123
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-40 bg-amber-100/95 backdrop-blur shadow-md border-b-4 border-amber-200">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex flex-wrap justify-center gap-4">
+            <button onclick="scrollToSection('cafes')" class="nav-btn px-6 py-2 bg-amber-800 text-amber-50 rounded-full hover:bg-amber-700 transition font-bold shadow-md">Cafés</button>
+            <button onclick="scrollToSection('doces')" class="nav-btn px-6 py-2 bg-white text-amber-900 rounded-full hover:bg-amber-50 transition font-bold shadow-md border-2 border-amber-200">Doces</button>
+            <button onclick="scrollToSection('salgados')" class="nav-btn px-6 py-2 bg-white text-amber-900 rounded-full hover:bg-amber-50 transition font-bold shadow-md border-2 border-amber-200">Salgados</button>
+            <button onclick="scrollToSection('especiais')" class="nav-btn px-6 py-2 bg-white text-amber-900 rounded-full hover:bg-amber-50 transition font-bold shadow-md border-2 border-amber-200">Especiais</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
+
+        <!-- Cafés Section -->
+        <section id="cafes" class="coffee-stain">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="h-px flex-1 bg-amber-300"></div>
+                <h2 class="handwritten text-5xl text-amber-900">Cafés Especiais</h2>
+                <div class="h-px flex-1 bg-amber-300"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="polaroid relative group cursor-pointer" onclick="addToOrder('Café Coado na Hora', 8)">
+                    <div class="tape"></div>
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" class="w-full h-64 object-cover sepia">
+                    <div class="mt-4 text-center">
+                        <h3 class="text-2xl font-bold text-amber-900">Café Coado na Hora</h3>
+                        <p class="text-stone-600 italic mt-1">Grãos selecionados do Sul de Minas</p>
+                        <div class="mt-3 inline-block bg-amber-100 px-4 py-1 rounded-full font-bold text-amber-900">R$ 8,00</div>
+                    </div>
+                </div>
+                <div class="polaroid relative group cursor-pointer transform rotate-2" onclick="addToOrder('Capuccino Artesanal', 14)">
+                    <div class="tape"></div>
+                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600" class="w-full h-64 object-cover sepia">
+                    <div class="mt-4 text-center">
+                        <h3 class="text-2xl font-bold text-amber-900">Capuccino Artesanal</h3>
+                        <p class="text-stone-600 italic mt-1">Com canela e chocolate ralado na hora</p>
+                        <div class="mt-3 inline-block bg-amber-100 px-4 py-1 rounded-full font-bold text-amber-900">R$ 14,00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doces Section -->
+        <section id="doces">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="h-px flex-1 bg-amber-300"></div>
+                <h2 class="handwritten text-5xl text-amber-900">Doces Caseiros</h2>
+                <div class="h-px flex-1 bg-amber-300"></div>
+            </div>
+            <div class="bg-white p-8 rounded-lg shadow-lg border-2 border-amber-100">
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center border-b-2 border-dotted border-amber-200 pb-4 cursor-pointer hover:bg-amber-50 p-2 rounded transition" onclick="addToOrder('Bolo de Fubá com Goiabada', 12)">
+                        <div>
+                            <h3 class="text-xl font-bold text-amber-900">Bolo de Fubá com Goiabada</h3>
+                            <p class="text-stone-600 text-sm">Receita da vovó, feito no forno à lenha</p>
+                        </div>
+                        <div class="handwritten text-3xl text-amber-700">R$ 12</div>
+                    </div>
+                    <div class="flex justify-between items-center border-b-2 border-dotted border-amber-200 pb-4 cursor-pointer hover:bg-amber-50 p-2 rounded transition" onclick="addToOrder('Pão de Mel Recheado', 10)">
+                        <div>
+                            <h3 class="text-xl font-bold text-amber-900">Pão de Mel Recheado</h3>
+                            <p class="text-stone-600 text-sm">Doce de leite caseiro coberto com chocolate</p>
+                        </div>
+                        <div class="handwritten text-3xl text-amber-700">R$ 10</div>
+                    </div>
+                    <div class="flex justify-between items-center border-b-2 border-dotted border-amber-200 pb-4 cursor-pointer hover:bg-amber-50 p-2 rounded transition" onclick="addToOrder('Torta de Maçã', 16)">
+                        <div>
+                            <h3 class="text-xl font-bold text-amber-900">Torta de Maçã</h3>
+                            <p class="text-stone-600 text-sm">Massa crocante, maçãs caramelizadas e canela</p>
+                        </div>
+                        <div class="handwritten text-3xl text-amber-700">R$ 16</div>
+                    </div>
+                    <div class="flex justify-between items-center cursor-pointer hover:bg-amber-50 p-2 rounded transition" onclick="addToOrder('Sonho de Creme', 8)">
+                        <div>
+                            <h3 class="text-xl font-bold text-amber-900">Sonho de Creme</h3>
+                            <p class="text-stone-600 text-sm">Recheado na hora, açúcar cristal</p>
+                        </div>
+                        <div class="handwritten text-3xl text-amber-700">R$ 8</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Salgados Section -->
+        <section id="salgados">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="h-px flex-1 bg-amber-300"></div>
+                <h2 class="handwritten text-5xl text-amber-900">Salgados & Lanches</h2>
+                <div class="h-px flex-1 bg-amber-300"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="chalkboard text-white p-6 rounded-lg shadow-xl transform -rotate-1">
+                    <h3 class="handwritten text-4xl text-amber-200 mb-4">Café da Manhã</h3>
+                    <ul class="space-y-3 text-lg">
+                        <li class="flex justify-between border-b border-white/20 pb-2 cursor-pointer hover:text-amber-200 transition" onclick="addToOrder('Cesta de Pães', 28)">
+                            <span>🥐 Cesta de Pães (3 pessoas)</span>
+                            <span class="font-bold">R$ 28</span>
+                        </li>
+                        <li class="flex justify-between border-b border-white/20 pb-2 cursor-pointer hover:text-amber-200 transition" onclick="addToOrder('Ovos Benedict', 32)">
+                            <span>🍳 Ovos Benedict</span>
+                            <span class="font-bold">R$ 32</span>
+                        </li>
+                        <li class="flex justify-between cursor-pointer hover:text-amber-200 transition" onclick="addToOrder('Tapioca Recheada', 18)">
+                            <span>🥥 Tapioca Recheada</span>
+                            <span class="font-bold">R$ 18</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-4 border-amber-800 transform rotate-1 relative">
+                    <div class="absolute -top-3 -right-3 bg-red-600 text-white handwritten text-2xl px-4 py-1 rounded-full swing-tag shadow-lg">NOVO!</div>
+                    <h3 class="handwritten text-4xl text-amber-900 mb-4">Almoço Rápido</h3>
+                    <ul class="space-y-3 text-lg text-stone-700">
+                        <li class="flex justify-between border-b-2 border-dotted border-amber-200 pb-2 cursor-pointer hover:text-amber-700 transition" onclick="addToOrder('Quiche Lorraine', 26)">
+                            <span>🥧 Quiche Lorraine</span>
+                            <span class="font-bold">R$ 26</span>
+                        </li>
+                        <li class="flex justify-between border-b-2 border-dotted border-amber-200 pb-2 cursor-pointer hover:text-amber-700 transition" onclick="addToOrder('Croissant Monsieur', 24)">
+                            <span>🥪 Croissant Monsieur</span>
+                            <span class="font-bold">R$ 24</span>
+                        </li>
+                        <li class="flex justify-between cursor-pointer hover:text-amber-700 transition" onclick="addToOrder('Salada Caesar', 22)">
+                            <span>🥗 Salada Caesar</span>
+                            <span class="font-bold">R$ 22</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Especiais Section -->
+        <section id="especiais" class="text-center">
+            <div class="wood-border bg-white p-8 md:p-12 inline-block max-w-3xl relative">
+                <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-amber-900 text-amber-100 px-8 py-2 rounded-full text-sm font-bold shadow-lg">
+                    ★ RECOMENDAÇÃO DO CHEF ★
+                </div>
+                <h2 class="handwritten text-6xl text-amber-900 mb-6">Café Colonial Completo</h2>
+                <p class="text-lg text-stone-600 mb-6 italic">"Uma experiência gastronômica que transcende o simples ato de comer. É uma viagem ao tempo das nossas avós."</p>
+                <div class="grid md:grid-cols-3 gap-4 text-left mb-8 text-sm">
+                    <div class="bg-amber-50 p-4 rounded border border-amber-200">
+                        <strong class="text-amber-900 block mb-2">Bebidas:</strong>
+                        Café coado, capuccino, chás variados, suco natural
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded border border-amber-200">
+                        <strong class="text-amber-900 block mb-2">Salgados:</strong>
+                        Pães, queijos, frios, tortas salgadas, empadas
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded border border-amber-200">
+                        <strong class="text-amber-900 block mb-2">Doces:</strong>
+                        Bolos, tortas, doces de colher, cookies, frutas
+                    </div>
+                </div>
+                <div class="handwritten text-5xl text-amber-700 mb-6">R$ 65,00 / pessoa</div>
+                <button onclick="addToOrder('Café Colonial Completo', 65)" class="bg-amber-900 text-amber-50 px-8 py-4 rounded-full text-lg font-bold hover:bg-amber-800 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Reservar Mesa
+                </button>
+                <p class="mt-4 text-sm text-stone-500">* Reserva recomendada com 24h de antecedência</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Order Sidebar -->
+    <div id="order-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-500 border-l-8 border-amber-900 flex flex-col">
+        <div class="bg-amber-900 text-amber-50 p-6 flex justify-between items-center">
+            <h2 class="handwritten text-4xl">Seu Pedido</h2>
+            <button onclick="toggleOrder()" class="text-2xl hover:text-amber-200 transition">&times;</button>
+        </div>
+        <div id="order-items" class="flex-1 overflow-y-auto p-6 space-y-4 bg-amber-50/30">
+            <p class="text-stone-500 text-center italic py-8">Selecione os itens do cardápio...</p>
+        </div>
+        <div class="p-6 bg-amber-100 border-t-4 border-amber-900">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-lg font-bold text-amber-900">Total:</span>
+                <span id="order-total" class="handwritten text-4xl text-amber-900">R$ 0,00</span>
+            </div>
+            <button onclick="sendOrder()" class="w-full bg-amber-900 text-amber-50 py-4 rounded-lg font-bold text-lg hover:bg-amber-800 transition shadow-lg">
+                Confirmar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Button -->
+    <button onclick="toggleOrder()" id="order-btn" class="fixed bottom-6 right-6 bg-amber-900 text-amber-50 w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition z-40 border-4 border-amber-200">
+        🛒
+        <span id="order-count" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold hidden">0</span>
+    </button>
+
+    <script>
+        let order = [];
+        
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addToOrder(name, price) {
+            const existing = order.find(i => i.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                order.push({ name, price, qty: 1 });
+            }
+            updateOrderUI();
+            
+            // Visual feedback
+            const btn = document.getElementById('order-btn');
+            btn.classList.add('scale-125', 'bg-green-700');
+            setTimeout(() => btn.classList.remove('scale-125', 'bg-green-700'), 200);
+        }
+
+        function updateOrderUI() {
+            const count = order.reduce((sum, i) => sum + i.qty, 0);
+            const badge = document.getElementById('order-count');
+            badge.textContent = count;
+            badge.classList.toggle('hidden', count === 0);
+
+            const container = document.getElementById('order-items');
+            if (order.length === 0) {
+                container.innerHTML = '<p class="text-stone-500 text-center italic py-8">Selecione os itens do cardápio...</p>';
+            } else {
+                container.innerHTML = order.map((item, idx) => `
+                    <div class="flex justify-between items-center bg-white p-4 rounded-lg shadow border border-amber-100">
+                        <div>
+                            <div class="font-bold text-amber-900">${item.name}</div>
+                            <div class="text-sm text-stone-600">R$ ${item.price.toFixed(2)} x ${item.qty}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeQty(${idx}, -1)" class="w-8 h-8 bg-amber-100 rounded-full hover:bg-amber-200 transition font-bold text-amber-900">-</button>
+                            <span class="w-8 text-center font-bold">${item.qty}</span>
+                            <button onclick="changeQty(${idx}, 1)" class="w-8 h-8 bg-amber-100 rounded-full hover:bg-amber-200 transition font-bold text-amber-900">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const total = order.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            document.getElementById('order-total').textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        function changeQty(idx, delta) {
+            order[idx].qty = Math.max(0, order[idx].qty + delta);
+            if (order[idx].qty === 0) order.splice(idx, 1);
+            updateOrderUI();
+        }
+
+        function toggleOrder() {
+            document.getElementById('order-sidebar').classList.toggle('translate-x-full');
+        }
+
+        function sendOrder() {
+            if (order.length === 0) return;
+            const total = document.getElementById('order-total').textContent;
+            alert(`Pedido enviado para a cozinha!\n${total}\n\nAguarde na mesa ou retire no balcão.`);
+            order = [];
+            updateOrderUI();
+            toggleOrder();
+        }
+    </script>
+</body>
+</html>
